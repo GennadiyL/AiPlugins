@@ -14,7 +14,7 @@ Keep the Web API as a thin infrastructure boundary over business-service interfa
 - Keep endpoint handlers thin: bind the public input DTO, apply production authentication, convert the DTO only when the service signature requires different parameters, invoke the corresponding `IService` method, and return the service result with `Results.Ok`.
 - Prefer passing the public DTO directly to the service when its contract already represents the use case.
 - Keep business rules and repository access out of endpoint handlers. Put only HTTP- or host-dependent behavior in the Web API project.
-- Configure production authentication through Web API middleware and endpoint metadata rather than business services.
+- Configure production authentication through Web API middleware and endpoint metadata before business invocation. Pass only the required verified identity or context to services. Keep raw authentication tokens in infrastructure.
 
 ## Routes and handlers
 
@@ -44,7 +44,7 @@ public static async Task<IResult> GetAuditEventsHandler(
 
 ## Exception handling
 
-- Implement and register one centralized ASP.NET Core exception handler, then activate it with `app.UseExceptionHandler()`.
+- Implement and register one centralized ASP.NET Core exception handler, then activate it with `app.UseExceptionHandler(...)`. Resolve a handler that consumes `ISharedContext` from the request scope, keeping context injection constructor-only.
 - Log every handled exception.
 - Convert expected validation or invalid-request exceptions to HTTP 400.
 - Convert unavailable or not-found domain exceptions to HTTP 404.

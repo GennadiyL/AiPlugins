@@ -18,7 +18,9 @@ decisions, and an existing BRD if present. Preserve stable IDs for unchanged mea
    from that approved discovery. If repository policy names a separate authorized promoter, require
    that promoter's decision. Record the qualifying source, date, and scope in BRD Document Control.
    If the applicable gate is absent, or the business problem, scope, decision owner, or core rule is
-   too uncertain to draft safely, identify the blocker and ask the highest-impact question.
+   too uncertain to draft safely, identify the blockers. Use the
+   [materiality test and batching policy](../../references/artifact-contract.md#material-decisions-and-clarification-batches)
+   for all BRD clarification, including any follow-up answers.
    Promotion authorizes drafting only; discovery approval does not approve the BRD. Do not treat
    rejected or deferred ideas as active requirements.
 2. Fill every template section using approved discovery facts and decisions. Attribute source facts;
@@ -47,8 +49,8 @@ decisions, and an existing BRD if present. Preserve stable IDs for unchanged mea
    Technical preferences in the request can be noted as later design input, never promoted to BRD
    requirements without a business decision.
 5. Review completeness and contradictions. Leave status `Draft` or `In Review` and record every
-   approval blocker. Stop for explicit approval of this BRD version; do not claim approval, start a
-   TRD, or authorize development from a draft.
+   approval blocker. When questions are exhausted, stop for explicit approval of this BRD version.
+   Do not claim approval, start a TRD or authorize development from a draft.
 
 If the feature location is unavailable, present the BRD content in the reply and identify the
 unresolved save location. When a later approved decision changes a requirement, update that item and

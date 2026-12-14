@@ -1,0 +1,7 @@
+interface:
+  display_name: "GL Dev CSharp: Contract Review"
+  short_description: "Prepare and check C# declarations before implementation"
+  default_prompt: "Use $gl-dev-csharp-contracts to prepare and self-review the affected C# contracts for this feature."
+
+policy:
+  allow_implicit_invocation: true

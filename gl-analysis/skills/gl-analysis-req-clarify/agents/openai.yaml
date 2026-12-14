@@ -1,7 +1,7 @@
 interface:
   display_name: "GL Analysis: Requirements Clarification"
-  short_description: "Resolve one requirements ambiguity at a time"
-  default_prompt: "Use $gl-analysis-req-clarify to resolve the highest-impact ambiguity in this requirements artifact."
+  short_description: "Resolve up to three material decisions per batch"
+  default_prompt: "Use $gl-analysis-req-clarify to clarify the highest-impact independent decisions in this artifact."
 
 policy:
   allow_implicit_invocation: true

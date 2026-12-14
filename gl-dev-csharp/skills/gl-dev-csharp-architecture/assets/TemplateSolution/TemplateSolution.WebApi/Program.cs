@@ -8,7 +8,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 
 builder.Services.AddWebApiDiConfiguration(builder.Configuration);
-builder.Services.AddExceptionHandler<WebApiExceptionHandler>();
+builder.Services.AddScoped<WebApiExceptionHandler>();
 
 WebApplication app = builder.Build();
 
@@ -21,7 +21,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseExceptionHandler();
+app.UseExceptionHandler(errors => errors.Run(WebApiExceptionHandler.HandleAsync));
 
 app.AddEndpointsConfiguration();
 

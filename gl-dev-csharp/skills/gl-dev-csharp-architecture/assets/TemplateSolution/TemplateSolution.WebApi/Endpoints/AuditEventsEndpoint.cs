@@ -12,7 +12,10 @@ namespace TemplateSolution.WebApi.Endpoints;
 /// </summary>
 public static class AuditEventsEndpoint
 {
-	public static async Task<IResult> GetAuditEventsHandler([AsParameters] GetAuditEvents input, IAuditEventService service, CancellationToken cancellationToken = default)
+	public static async Task<IResult> GetAuditEventsHandler(
+		[AsParameters] GetAuditEvents input,
+		IAuditEventService service,
+		CancellationToken cancellationToken = default)
 	{
 		AuditEventInfos  result = await service.GetAuditEventsAsync(input, cancellationToken);
 		return Results.Ok(result);

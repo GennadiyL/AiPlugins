@@ -12,7 +12,7 @@ Before reviewing, read [the artifact contract](../../references/artifact-contrac
 [the canonical types](../../references/canonical-types.md),
 [the BRD checklist template](../../assets/templates/brd-checklist-template.md), and
 [the TRD checklist template](../../assets/templates/trd-checklist-template.md). Read the exact
-`brd.md`, `trd.md`, optional `discovery.md`, applicable repository policy, and existing checklists in
+`brd.md`, `trd.md`, optional `discovery.md`, applicable repository policy, the cited declaration evidence and existing checklists in
 the feature folder. Discovery can explain provenance but cannot repair or override approved content.
 
 ## Preserve authority
@@ -60,6 +60,15 @@ controlled-revision request and a later re-review. Do not treat pressure to "qui
    claim, or other defect that makes implementation unsafe or indeterminate. Assign `Important` to
    a material quality defect that must be resolved before handoff but does not itself make a
    contract undefined. Assign `Minor` only when handoff safety and meaning are unaffected.
+
+## Verify technical review
+
+Check the finalized stage and the architecture decision. Trace flows and shared steps through
+success, cancellation, partial failure and retry. Compare canonical schemas, nullability, mappings
+and operation inputs/outputs against the exact accepted declaration set including user edits.
+Review references can identify the evidence without embedding C# implementation choices. Require a
+reason when C# review is inapplicable. Treat missing applicable evidence, unresolved divergence or
+an unreviewed public change as a Blocker. Identify affected decisions without reopening settled ones.
 
 ## Calculate traceability exactly
 

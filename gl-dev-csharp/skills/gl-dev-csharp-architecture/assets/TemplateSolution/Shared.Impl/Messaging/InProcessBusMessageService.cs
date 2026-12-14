@@ -62,7 +62,10 @@ internal class InProcessBusMessageService : IMessageService
 		Func<Type, IHandlerWrapper> factory = CreateHandlerWrapper;
 		IHandlerWrapper wrapper = _wrappers.GetOrAdd(messageType, factory);
 		using IServiceScope scope = _scopeFactory.CreateScope();
-		await wrapper.Handle(message, scope.ServiceProvider.GetService!, PublishCore);
+		await wrapper.Handle(
+			message,
+			scope.ServiceProvider.GetService!,
+			PublishCore);
 	}
 
 	private static IHandlerWrapper CreateHandlerWrapper(Type t)

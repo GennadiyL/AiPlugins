@@ -14,23 +14,45 @@ internal class FileService : IFileService
 {
 	public void Copy(string sourceFileName, string destFileName) => File.Copy(sourceFileName, destFileName);
 
-	public void Copy(string sourceFileName, string destFileName, bool overwrite) =>
-		File.Copy(sourceFileName, destFileName, overwrite);
+	public void Copy(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite) =>
+		File.Copy(
+			sourceFileName,
+			destFileName,
+			overwrite);
 
 	public void Move(string sourceFileName, string destFileName) => File.Move(sourceFileName, destFileName);
 
-	public void Move(string sourceFileName, string destFileName, bool overwrite) =>
-		File.Move(sourceFileName, destFileName, overwrite);
+	public void Move(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite) =>
+		File.Move(
+			sourceFileName,
+			destFileName,
+			overwrite);
 
-	public void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName) =>
-		File.Replace(sourceFileName, destinationFileName, destinationBackupFileName);
+	public void Replace(
+		string sourceFileName,
+		string destinationFileName,
+		string destinationBackupFileName) =>
+		File.Replace(
+			sourceFileName,
+			destinationFileName,
+			destinationBackupFileName);
 
 	public void Replace(
 		string sourceFileName,
 		string destinationFileName,
 		string destinationBackupFileName,
 		bool ignoreMetadataErrors) =>
-		File.Replace(sourceFileName, destinationFileName, destinationBackupFileName, ignoreMetadataErrors);
+		File.Replace(
+			sourceFileName,
+			destinationFileName,
+			destinationBackupFileName,
+			ignoreMetadataErrors);
 
 	public void Delete(string path) => File.Delete(path);
 
@@ -71,17 +93,37 @@ internal class FileService : IFileService
 
 	public FileStream Create(string path, int bufferSize) => File.Create(path, bufferSize);
 
-	public FileStream Create(string path, int bufferSize, FileOptions options) =>
-		File.Create(path, bufferSize, options);
+	public FileStream Create(
+		string path,
+		int bufferSize,
+		FileOptions options) =>
+		File.Create(
+			path,
+			bufferSize,
+			options);
 
 	public FileStream Open(string path, FileStreamOptions options) => File.Open(path, options);
 
 	public FileStream Open(string path, FileMode mode) => File.Open(path, mode);
 
-	public FileStream Open(string path, FileMode mode, FileAccess access) => File.Open(path, mode, access);
+	public FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access) => File.Open(
+			path,
+			mode,
+			access);
 
-	public FileStream Open(string path, FileMode mode, FileAccess access, FileShare share) =>
-		File.Open(path, mode, access, share);
+	public FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access,
+		FileShare share) =>
+		File.Open(
+			path,
+			mode,
+			access,
+			share);
 
 	public FileStream OpenRead(string path) => File.OpenRead(path);
 
@@ -101,23 +143,45 @@ internal class FileService : IFileService
 		File.ReadAllTextAsync(path, cancellationToken);
 
 	public Task<string>
-		ReadAllTextAsync(string path, Encoding encoding, CancellationToken cancellationToken = default) =>
-		File.ReadAllTextAsync(path, encoding, cancellationToken);
+		ReadAllTextAsync(
+			string path,
+			Encoding encoding,
+			CancellationToken cancellationToken = default) =>
+		File.ReadAllTextAsync(
+			path,
+			encoding,
+			cancellationToken);
 
 	public void WriteAllText(string path, string contents) => File.WriteAllText(path, contents);
 
-	public void WriteAllText(string path, string contents, Encoding encoding) =>
-		File.WriteAllText(path, contents, encoding);
+	public void WriteAllText(
+		string path,
+		string contents,
+		Encoding encoding) =>
+		File.WriteAllText(
+			path,
+			contents,
+			encoding);
 
-	public Task WriteAllTextAsync(string path, string contents, CancellationToken cancellationToken = default) =>
-		File.WriteAllTextAsync(path, contents, cancellationToken);
+	public Task WriteAllTextAsync(
+		string path,
+		string contents,
+		CancellationToken cancellationToken = default) =>
+		File.WriteAllTextAsync(
+			path,
+			contents,
+			cancellationToken);
 
 	public Task WriteAllTextAsync(
 		string path,
 		string contents,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.WriteAllTextAsync(path, contents, encoding, cancellationToken);
+		File.WriteAllTextAsync(
+			path,
+			contents,
+			encoding,
+			cancellationToken);
 
 	public byte[] ReadAllBytes(string path) => File.ReadAllBytes(path);
 
@@ -126,8 +190,14 @@ internal class FileService : IFileService
 
 	public void WriteAllBytes(string path, byte[] bytes) => File.WriteAllBytes(path, bytes);
 
-	public Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken cancellationToken = default) =>
-		File.WriteAllBytesAsync(path, bytes, cancellationToken);
+	public Task WriteAllBytesAsync(
+		string path,
+		byte[] bytes,
+		CancellationToken cancellationToken = default) =>
+		File.WriteAllBytesAsync(
+			path,
+			bytes,
+			cancellationToken);
 
 	public string[] ReadAllLines(string path) => File.ReadAllLines(path);
 
@@ -140,7 +210,10 @@ internal class FileService : IFileService
 		string path,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.ReadAllLinesAsync(path, encoding, cancellationToken);
+		File.ReadAllLinesAsync(
+			path,
+			encoding,
+			cancellationToken);
 
 	public IEnumerable<string> ReadLines(string path) => File.ReadLines(path);
 
@@ -153,56 +226,101 @@ internal class FileService : IFileService
 		string path,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.ReadLinesAsync(path, encoding, cancellationToken);
+		File.ReadLinesAsync(
+			path,
+			encoding,
+			cancellationToken);
 
 	public void WriteAllLines(string path, IEnumerable<string> contents) => File.WriteAllLines(path, contents);
 
-	public void WriteAllLines(string path, IEnumerable<string> contents, Encoding encoding) =>
-		File.WriteAllLines(path, contents, encoding);
+	public void WriteAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding) =>
+		File.WriteAllLines(
+			path,
+			contents,
+			encoding);
 
 	public Task WriteAllLinesAsync(
 		string path,
 		IEnumerable<string> contents,
 		CancellationToken cancellationToken = default) =>
-		File.WriteAllLinesAsync(path, contents, cancellationToken);
+		File.WriteAllLinesAsync(
+			path,
+			contents,
+			cancellationToken);
 
 	public Task WriteAllLinesAsync(
 		string path,
 		IEnumerable<string> contents,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.WriteAllLinesAsync(path, contents, encoding, cancellationToken);
+		File.WriteAllLinesAsync(
+			path,
+			contents,
+			encoding,
+			cancellationToken);
 
 	public void AppendAllText(string path, string contents) => File.AppendAllText(path, contents);
 
-	public void AppendAllText(string path, string contents, Encoding encoding) =>
-		File.AppendAllText(path, contents, encoding);
+	public void AppendAllText(
+		string path,
+		string contents,
+		Encoding encoding) =>
+		File.AppendAllText(
+			path,
+			contents,
+			encoding);
 
-	public Task AppendAllTextAsync(string path, string contents, CancellationToken cancellationToken = default) =>
-		File.AppendAllTextAsync(path, contents, cancellationToken);
+	public Task AppendAllTextAsync(
+		string path,
+		string contents,
+		CancellationToken cancellationToken = default) =>
+		File.AppendAllTextAsync(
+			path,
+			contents,
+			cancellationToken);
 
 	public Task AppendAllTextAsync(
 		string path,
 		string contents,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.AppendAllTextAsync(path, contents, encoding, cancellationToken);
+		File.AppendAllTextAsync(
+			path,
+			contents,
+			encoding,
+			cancellationToken);
 
 	public void AppendAllLines(string path, IEnumerable<string> contents) => File.AppendAllLines(path, contents);
 
-	public void AppendAllLines(string path, IEnumerable<string> contents, Encoding encoding) =>
-		File.AppendAllLines(path, contents, encoding);
+	public void AppendAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding) =>
+		File.AppendAllLines(
+			path,
+			contents,
+			encoding);
 
 	public Task AppendAllLinesAsync(
 		string path,
 		IEnumerable<string> contents,
 		CancellationToken cancellationToken = default) =>
-		File.AppendAllLinesAsync(path, contents, cancellationToken);
+		File.AppendAllLinesAsync(
+			path,
+			contents,
+			cancellationToken);
 
 	public Task AppendAllLinesAsync(
 		string path,
 		IEnumerable<string> contents,
 		Encoding encoding,
 		CancellationToken cancellationToken = default) =>
-		File.AppendAllLinesAsync(path, contents, encoding, cancellationToken);
+		File.AppendAllLinesAsync(
+			path,
+			contents,
+			encoding,
+			cancellationToken);
 }

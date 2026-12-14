@@ -31,6 +31,17 @@ When creating or restructuring a solution, adding a project, or deciding where a
 - Register implementations through the applicable `{Domain}DiConfiguration`. For example, register repository implementations through `DataAccessDiConfiguration`.
 - **REQUIRED SUB-SKILL:** Use `gl-dev-csharp-shared` for Shared projects, `ISharedContext`, project-independent services, and messaging implementation selection.
 
+## Configuration and lifetime
+
+- Use the existing `IConfiguration` for configuration consumers and module registration. Do not
+  add an options wrapper solely to mirror configuration. Preserve an established contract or a
+  separate validated settings format when it serves a distinct purpose.
+- Keep factories stateless across invocations. Store dependencies, read the selected configuration
+  and create an instance that owns its settings and state. A factory may pass its injected
+  `ISharedContext` directly to the new object's constructor. Never accept it as a method argument.
+- For pre-implementation declaration review use `gl-dev-csharp-contracts`. For WinUI desktop
+  behavior and reusable controls use `gl-dev-csharp-winui`.
+
 ## Project types and dependencies
 
 Classify every project by its architectural role:

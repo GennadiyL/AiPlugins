@@ -8,6 +8,10 @@
 - Exact approved BRD source: [path, version, status, approver, approval date]
 - TRD owner and intended approver: [owner / approver]
 - Revision basis: [new draft or prior TRD version]
+- Stage: [Architecture draft | Contract review | Finalized]
+- Architecture decision: [scope, reviewed version, decision, source]
+- C# review: [pending / accepted revision or snapshot, scope, source, covered IDs / inapplicable with reason]
+- Changes since review: [affected IDs, impact and renewed decision where needed]
 
 Approval applies only to the exact version presented. An approved BRD authorizes TRD drafting; it
 does not approve this TRD or authorize development.
@@ -15,10 +19,25 @@ does not approve this TRD or authorize development.
 ## Technical Scope and Constraints
 
 - In scope: [solution-neutral contracts derived from BRD IDs]
-- Out of scope: [implementation and architecture ownership]
+- Out of scope: [implementation bodies, physical projects and runtime wiring]
 - Approved technical constraints: [constraint, source, affected IDs]
 - Proposed constraints: [proposal, rationale, affected IDs]
 - Unresolved constraints and blockers: [question, owner, affected IDs]
+
+## Logical Architecture and End-to-End Flows
+
+- Modules: [responsibilities, dependencies, identity, data ownership and lifecycle]
+- Decisions: [material trade-offs, alternatives, outcome and rationale]
+- Shared steps: [define once and reference from each applicable sequence]
+
+| Flow and step | Entry point or caller | Responsible module | Data passed | State change and completion |
+| --- | --- | --- | --- | --- |
+| [UC or shared step] | [caller] | [owner] | [data and identity] | [observable outcome] |
+
+[Include differences for cancellation, partial failure and retry. Show this sequence before
+discussing individual operations. During architecture review defer detailed schemas and operation
+shapes. During finalization reference the accepted set for covered fields and complete every
+section using canonical types. Keep declarations outside this document.]
 
 ## Role and Business-Capability Traceability
 
@@ -139,6 +158,9 @@ Do not invent an error taxonomy, detailed error code, or transport status as an 
 
 ## Assumptions and Open Technical Questions
 
+[Apply the shared materiality test. Record each accepted answer independently, then report updates
+and ask up to three independent material questions in the same reply. Defer dependent items.]
+
 | Item | Type | Affected IDs | Decision owner | Approval/handoff impact |
 | --- | --- | --- | --- | --- |
 | [statement/question] | [assumption/proposal/open question] | [IDs] | [owner] | [blocking/non-blocking and why] |
@@ -172,10 +194,9 @@ do not inflate the coverage percentage.
 - Mandatory contract checks: [capability-to-use-case and use-case-to-operation coverage, manual-test
   usefulness, reference resolution, DTO separation, typing/nullability, authorization, errors,
   effects, transaction/retry/idempotency, traceability]
-- Handoff package when ready: approved BRD, approved TRD, and passing review results
+- Handoff package when ready: approved BRD, approved final TRD, applicable reviewed declaration reference and passing review results
 
-GL Analysis stops here. It does not create or place C# projects, files, interfaces, classes,
-repositories, Entity Framework configuration, tests, tasks, solutions, or application code.
+The separate C# contract stage prepares declarations only. Implementation follows final approval and review.
 
 ## Approval
 
@@ -189,3 +210,9 @@ Leave the document `Draft` or `In Review` until the exact version receives expli
 material blocker remains. Approval of another artifact or a request to draft this TRD is not TRD
 approval. When the current decision is `Not submitted`, no version has been reviewed; record the
 reviewed version only after actual submission or review.
+
+## Clarification Log
+
+| Date | Exact question | Accepted answer | Affected IDs or sections | Source |
+| --- | --- | --- | --- | --- |
+| [date] | [one decision] | [confirmed answer] | [references] | [evidence] |

@@ -27,6 +27,17 @@ Tests inherit the fixture category. Do not mix Local and Remote tests in one fix
 
 Target roughly 30–40% UnitTests across both unit-test types.
 
+## Verification
+
+- Trace the affected acceptance scenarios through normal, failure, cancellation and retry paths
+  where applicable. During implementation write and run relevant automated tests, fix defects
+  within scope and verify the fixes. Report results and unverified scenarios separately from
+  manual user acceptance. For interactive UI checks use the [WinUI verification reference](../gl-dev-csharp-winui/references/verification.md).
+- For custom exceptions test both constructor forms. Check identical messages and domain properties,
+  a null cause when omitted, and the original exception instance in `InnerException` when supplied.
+  Exercise actual translation in affected `catch` paths.
+- Tests may use static file and directory APIs for setup and inspection.
+
 ## Test setup
 
 - For ServiceTests, create mocks, load the normal DI configurations, override selected registrations with mocks, build the provider, create a scope, and resolve the tested `IService`. Keep the provider, scope, service, and frequently configured mocks as fixture fields.

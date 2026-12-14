@@ -18,7 +18,10 @@ internal class DateTimeService : IDateTimeService
 	public DateTime Today => DateTime.Today;
 
 	// Use SQL Server compatible minimum date (1753-01-01) instead of DateTime.MinValue (0001-01-01)
-	public DateTime MinValue => new(1753, 1, 1);
+	public DateTime MinValue => new(
+		1753,
+		1,
+		1);
 
 	public DateTime MaxValue => DateTime.MaxValue;
 }

@@ -27,7 +27,11 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Debug(GetFullMessage(message, filePath, lineNumber, memberName));
+		_logger.Debug(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Debug(
 		string message,
@@ -35,21 +39,33 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Debug(GetFullMessage(message, filePath, lineNumber, memberName), exception);
+		_logger.Debug(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName), exception);
 
 	public void Debug(
 		Exception exception,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Debug(GetFullMessage(exception.ToString(), filePath, lineNumber, memberName));
+		_logger.Debug(GetFullMessage(
+			exception.ToString(),
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Info(
 		string message,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Info(GetFullMessage(message, filePath, lineNumber, memberName));
+		_logger.Info(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Info(
 		string message,
@@ -57,21 +73,33 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Info(GetFullMessage(message, filePath, lineNumber, memberName), exception);
+		_logger.Info(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName), exception);
 
 	public void Info(
 		Exception exception,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Info(GetFullMessage(exception.ToString(), filePath, lineNumber, memberName));
+		_logger.Info(GetFullMessage(
+			exception.ToString(),
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Warn(
 		string message,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Warn(GetFullMessage(message, filePath, lineNumber, memberName));
+		_logger.Warn(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Warn(
 		string message,
@@ -79,21 +107,33 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Warn(GetFullMessage(message, filePath, lineNumber, memberName), exception);
+		_logger.Warn(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName), exception);
 
 	public void Warn(
 		Exception exception,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Warn(GetFullMessage(exception.ToString(), filePath, lineNumber, memberName));
+		_logger.Warn(GetFullMessage(
+			exception.ToString(),
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Error(
 		string message,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Error(GetFullMessage(message, filePath, lineNumber, memberName));
+		_logger.Error(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Error(
 		string message,
@@ -101,21 +141,33 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Error(GetFullMessage(message, filePath, lineNumber, memberName), exception);
+		_logger.Error(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName), exception);
 
 	public void Error(
 		Exception exception,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Error(GetFullMessage(exception.ToString(), filePath, lineNumber, memberName));
+		_logger.Error(GetFullMessage(
+			exception.ToString(),
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Fatal(
 		string message,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Fatal(GetFullMessage(message, filePath, lineNumber, memberName));
+		_logger.Fatal(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName));
 
 	public void Fatal(
 		string message,
@@ -123,14 +175,22 @@ internal class Log4NetLogService : ILogService
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Fatal(GetFullMessage(message, filePath, lineNumber, memberName), exception);
+		_logger.Fatal(GetFullMessage(
+			message,
+			filePath,
+			lineNumber,
+			memberName), exception);
 
 	public void Fatal(
 		Exception exception,
 		[CallerFilePath] string filePath = "",
 		[CallerLineNumber] int lineNumber = 0,
 		[CallerMemberName] string memberName = "") =>
-		_logger.Fatal(GetFullMessage(exception.ToString(), filePath, lineNumber, memberName));
+		_logger.Fatal(GetFullMessage(
+			exception.ToString(),
+			filePath,
+			lineNumber,
+			memberName));
 
 	public bool IsDebugEnabled => _logger.IsDebugEnabled;
 

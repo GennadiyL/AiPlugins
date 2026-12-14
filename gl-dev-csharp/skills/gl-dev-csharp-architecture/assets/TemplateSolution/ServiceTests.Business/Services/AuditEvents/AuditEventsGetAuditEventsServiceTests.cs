@@ -50,14 +50,35 @@ public sealed class AuditEventsGetAuditEventsServiceTests
 	[Test]
 	public async Task GetAuditEventsAsync_ValidSearch_ReturnsThreeMappedEventsAndPagingMetadata()
 	{
-		DateTime from = new(2026, 9, 1, 0, 0, 0, DateTimeKind.Utc);
-		DateTime to = new(2026, 9, 2, 0, 0, 0, DateTimeKind.Utc);
+		DateTime from = new(
+			2026,
+			9,
+			1,
+			0,
+			0,
+			0,
+			DateTimeKind.Utc);
+		DateTime to = new(
+			2026,
+			9,
+			2,
+			0,
+			0,
+			0,
+			DateTimeKind.Utc);
 		Guid firstId = Guid.Parse("5b1f2e63-62ad-4cbd-8d34-e2d3eb1e9e71");
 		Guid secondId = Guid.Parse("9f3a9a0c-cc2f-4faa-b2a5-2ce4ed5d3d44");
 		Guid thirdId = Guid.Parse("a3e6bba0-74d5-4f46-a8fe-3bfdb542eff1");
-		_repository.CountAuditEventsAsync(from, to, Arg.Any<CancellationToken>()).Returns(Task.FromResult(8L));
-		_repository.GetAuditEventsAsync(from, to, 3, 3, Arg.Any<CancellationToken>()).Returns(
-			Task.FromResult<ICollection<AuditEvent>>([
+		_repository.CountAuditEventsAsync(
+			from,
+			to,
+			Arg.Any<CancellationToken>()).Returns(Task.FromResult(8L));
+		_repository.GetAuditEventsAsync(
+			from,
+			to,
+			3,
+			3,
+			Arg.Any<CancellationToken>()).Returns(Task.FromResult<ICollection<AuditEvent>>([
 				CreateAuditEvent(firstId, from.AddHours(1)),
 				CreateAuditEvent(secondId, from.AddHours(2)),
 				CreateAuditEvent(thirdId, from.AddHours(3))
@@ -93,8 +114,14 @@ public sealed class AuditEventsGetAuditEventsServiceTests
 	{
 		GetAuditEvents input = new()
 		{
-			From = new DateTime(2026, 9, 2),
-			To = new DateTime(2026, 9, 1),
+			From = new DateTime(
+				2026,
+				9,
+				2),
+			To = new DateTime(
+				2026,
+				9,
+				1),
 			PageNumber = 1,
 			PageSize = 25
 		};
@@ -120,7 +147,10 @@ public sealed class AuditEventsGetAuditEventsServiceTests
 	[Test]
 	public async Task GetAuditEventsAsync_PageOffsetOutsideRepositoryRange_ReturnsEmptyPage()
 	{
-		_repository.CountAuditEventsAsync(null, null, Arg.Any<CancellationToken>()).Returns(Task.FromResult(15L));
+		_repository.CountAuditEventsAsync(
+			null,
+			null,
+			Arg.Any<CancellationToken>()).Returns(Task.FromResult(15L));
 
 		AuditEventInfos result = await _service.GetAuditEventsAsync(new GetAuditEvents
 		{

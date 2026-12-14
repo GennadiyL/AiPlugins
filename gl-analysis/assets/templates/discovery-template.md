@@ -49,8 +49,7 @@
 ## Open Questions
 
 [Prioritize material unknowns. Mark whether each blocks a safe BRD draft or can remain recorded for
-clarification before BRD approval. Ask one highest-impact question at a time when interaction is
-needed. Before listing a question, reconcile it with current decisions and relevant source answers.
+clarification before BRD approval. Ask up to three independent material questions per batch under the shared artifact contract. Before listing a question, reconcile it with current decisions and relevant source answers.
 Remove or close questions already answered; do not reopen a business decision merely because its
 technical mechanism remains unresolved.]
 
@@ -82,3 +81,9 @@ recorded.]
 - Next recommended phase: [Continue discovery, seek a promotion decision, or draft a BRD after a
   qualifying decision. That decision does not approve the BRD. Never begin TRD or C# implementation
   from this artifact.]
+
+## Clarification Log
+
+| Date | Exact question | Accepted answer | Affected IDs or sections | Source |
+| --- | --- | --- | --- | --- |
+| [date] | [one decision] | [confirmed answer] | [references] | [evidence] |

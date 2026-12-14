@@ -20,11 +20,24 @@ public class MockFileService : IFileService
 	public MockFileService(IDateTimeService dateTimeService) => _dateTimeService = dateTimeService;
 
 	public virtual void Copy(string sourceFileName, string destFileName) { }
-	public virtual void Copy(string sourceFileName, string destFileName, bool overwrite) { }
+	public virtual void Copy(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite) { }
 	public virtual void Move(string sourceFileName, string destFileName) { }
-	public virtual void Move(string sourceFileName, string destFileName, bool overwrite) { }
-	public virtual void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName) { }
-	public virtual void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName, bool ignoreMetadataErrors) { }
+	public virtual void Move(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite) { }
+	public virtual void Replace(
+		string sourceFileName,
+		string destinationFileName,
+		string destinationBackupFileName) { }
+	public virtual void Replace(
+		string sourceFileName,
+		string destinationFileName,
+		string destinationBackupFileName,
+		bool ignoreMetadataErrors) { }
 	public virtual void Delete(string path) { }
 	public virtual bool Exists(string path) => false;
 	public virtual void SetCreationTime(string path, DateTime creationTime) { }
@@ -44,50 +57,125 @@ public class MockFileService : IFileService
 
 	public virtual FileStream Create(string path) => null!;
 	public virtual FileStream Create(string path, int bufferSize) => null!;
-	public virtual FileStream Create(string path, int bufferSize, FileOptions options) => null!;
+	public virtual FileStream Create(
+		string path,
+		int bufferSize,
+		FileOptions options) => null!;
 	public virtual FileStream Open(string path, FileStreamOptions options) => null!;
 	public virtual FileStream Open(string path, FileMode mode) => null!;
-	public virtual FileStream Open(string path, FileMode mode, FileAccess access) => null!;
-	public virtual FileStream Open(string path, FileMode mode, FileAccess access, FileShare share) => null!;
+	public virtual FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access) => null!;
+	public virtual FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access,
+		FileShare share) => null!;
 	public virtual FileStream OpenRead(string path) => null!;
 	public virtual FileStream OpenWrite(string path) => null!;
-	public virtual StreamReader OpenText(string path) => new(new MemoryStream(), Encoding.UTF8, false, 1024, false);
-	public virtual StreamWriter CreateText(string path) => new(new MemoryStream(), Encoding.UTF8, 1024, false);
-	public virtual StreamWriter AppendText(string path) => new(new MemoryStream(), Encoding.UTF8, 1024, false);
+	public virtual StreamReader OpenText(string path) => new(
+		new MemoryStream(),
+		Encoding.UTF8,
+		false,
+		1024,
+		false);
+	public virtual StreamWriter CreateText(string path) => new(
+		new MemoryStream(),
+		Encoding.UTF8,
+		1024,
+		false);
+	public virtual StreamWriter AppendText(string path) => new(
+		new MemoryStream(),
+		Encoding.UTF8,
+		1024,
+		false);
 
 	public virtual string ReadAllText(string path) => string.Empty;
 	public virtual string ReadAllText(string path, Encoding encoding) => string.Empty;
 	public virtual Task<string> ReadAllTextAsync(string path, CancellationToken cancellationToken = default) => Task.FromResult(string.Empty);
-	public virtual Task<string> ReadAllTextAsync(string path, Encoding encoding, CancellationToken cancellationToken = default) => Task.FromResult(string.Empty);
+	public virtual Task<string> ReadAllTextAsync(
+		string path,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.FromResult(string.Empty);
 	public virtual void WriteAllText(string path, string contents) { }
-	public virtual void WriteAllText(string path, string contents, Encoding encoding) { }
-	public virtual Task WriteAllTextAsync(string path, string contents, CancellationToken cancellationToken = default) => Task.CompletedTask;
-	public virtual Task WriteAllTextAsync(string path, string contents, Encoding encoding, CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual void WriteAllText(
+		string path,
+		string contents,
+		Encoding encoding) { }
+	public virtual Task WriteAllTextAsync(
+		string path,
+		string contents,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual Task WriteAllTextAsync(
+		string path,
+		string contents,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
 
 	public virtual byte[] ReadAllBytes(string path) => [];
 	public virtual Task<byte[]> ReadAllBytesAsync(string path, CancellationToken cancellationToken = default) => Task.FromResult<byte[]>([]);
 	public virtual void WriteAllBytes(string path, byte[] bytes) { }
-	public virtual Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual Task WriteAllBytesAsync(
+		string path,
+		byte[] bytes,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
 	public virtual string[] ReadAllLines(string path) => [];
 	public virtual string[] ReadAllLines(string path, Encoding encoding) => [];
 	public virtual Task<string[]> ReadAllLinesAsync(string path, CancellationToken cancellationToken = default) => Task.FromResult<string[]>([]);
-	public virtual Task<string[]> ReadAllLinesAsync(string path, Encoding encoding, CancellationToken cancellationToken = default) => Task.FromResult<string[]>([]);
+	public virtual Task<string[]> ReadAllLinesAsync(
+		string path,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.FromResult<string[]>([]);
 	public virtual IEnumerable<string> ReadLines(string path) => [];
 	public virtual IEnumerable<string> ReadLines(string path, Encoding encoding) => [];
 	public virtual IAsyncEnumerable<string> ReadLinesAsync(string path, CancellationToken cancellationToken = default) => EmptyLinesAsync();
-	public virtual IAsyncEnumerable<string> ReadLinesAsync(string path, Encoding encoding, CancellationToken cancellationToken = default) => EmptyLinesAsync();
+	public virtual IAsyncEnumerable<string> ReadLinesAsync(
+		string path,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => EmptyLinesAsync();
 	public virtual void WriteAllLines(string path, IEnumerable<string> contents) { }
-	public virtual void WriteAllLines(string path, IEnumerable<string> contents, Encoding encoding) { }
-	public virtual Task WriteAllLinesAsync(string path, IEnumerable<string> contents, CancellationToken cancellationToken = default) => Task.CompletedTask;
-	public virtual Task WriteAllLinesAsync(string path, IEnumerable<string> contents, Encoding encoding, CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual void WriteAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding) { }
+	public virtual Task WriteAllLinesAsync(
+		string path,
+		IEnumerable<string> contents,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual Task WriteAllLinesAsync(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
 	public virtual void AppendAllText(string path, string contents) { }
-	public virtual void AppendAllText(string path, string contents, Encoding encoding) { }
-	public virtual Task AppendAllTextAsync(string path, string contents, CancellationToken cancellationToken = default) => Task.CompletedTask;
-	public virtual Task AppendAllTextAsync(string path, string contents, Encoding encoding, CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual void AppendAllText(
+		string path,
+		string contents,
+		Encoding encoding) { }
+	public virtual Task AppendAllTextAsync(
+		string path,
+		string contents,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual Task AppendAllTextAsync(
+		string path,
+		string contents,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
 	public virtual void AppendAllLines(string path, IEnumerable<string> contents) { }
-	public virtual void AppendAllLines(string path, IEnumerable<string> contents, Encoding encoding) { }
-	public virtual Task AppendAllLinesAsync(string path, IEnumerable<string> contents, CancellationToken cancellationToken = default) => Task.CompletedTask;
-	public virtual Task AppendAllLinesAsync(string path, IEnumerable<string> contents, Encoding encoding, CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual void AppendAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding) { }
+	public virtual Task AppendAllLinesAsync(
+		string path,
+		IEnumerable<string> contents,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
+	public virtual Task AppendAllLinesAsync(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding,
+		CancellationToken cancellationToken = default) => Task.CompletedTask;
 
 	private static async IAsyncEnumerable<string> EmptyLinesAsync()
 	{

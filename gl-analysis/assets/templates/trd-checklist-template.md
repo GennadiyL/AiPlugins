@@ -57,11 +57,13 @@ Handoff Gate below is a separate derived package result.
 | TRD-C-013 | Cross-cutting requirements | Security, data/integration, performance, reliability, and observability requirements are measurable or explicitly unresolved. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
 | TRD-C-014 | Unresolved questions | Material assumptions/questions have owners, affected IDs, and approval/handoff impact. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
 | TRD-C-015 | Full traceability | The reviewed TRD maps every applicable BRD stable ID and all source references resolve. | [Pass/Fail/Not applicable] | [`trd.md` traceability section and referenced `brd.md` sections] | [IDs/none] |
-| TRD-C-016 | Architecture leakage | The TRD contains no C#/EF/project/file/class/interface or other implementation-owned decision. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
+| TRD-C-016 | Architecture leakage | Logical architecture and review references are permitted. C# syntax, EF mappings and physical project layout stay outside the TRD. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
 | TRD-C-017 | Source readiness claim | The readiness statement inside the reviewed TRD is present and valid against that source artifact's recorded readiness conditions. | [Pass/Fail/Not applicable] | [`trd.md` Development Handoff Readiness] | [IDs/none] |
 | TRD-C-018 | Approval provenance | Approved status, when present, is supported by an exact-version decision and scope. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
 | TRD-C-019 | Detailed Use Cases | Every UC-###-## identifies one action-level scenario, parent BC, role, trigger/preconditions, concise main flow, supported alternatives and resulting state, observable postcondition, manual-test scenarios, and resolvable named operations or justified local/UI-only/non-system work. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
 | TRD-C-020 | Use-case-to-operation traceability | Every Detailed Use Case and operation links both directions to applicable BRD requirements; shared and multiple-operation mappings are explicit, and UC coverage is evaluated separately from BRD coverage. | [Pass/Fail/Not applicable] | [location] | [IDs/none] |
+| TRD-C-021 | Logical architecture and flows | Finalized TRD records the architecture decision and traces owners, shared steps, identities, state and material failure, cancellation and retry paths. | [Pass/Fail] | [location] | [IDs/none] |
+| TRD-C-022 | Contract reconciliation | Final schemas and operations match the accepted declaration revision including edits. Later public changes have focused acceptance. Justify inapplicability. | [Pass/Fail/Not applicable] | [evidence and scope] | [IDs/none] |
 
 ## Findings
 

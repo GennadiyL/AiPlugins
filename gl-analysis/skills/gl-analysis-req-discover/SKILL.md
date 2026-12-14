@@ -21,8 +21,9 @@ if present; preserve its recorded decisions and provenance while updating it.
    and relevant conversation answers. Preserve settled decisions and distinguish superseded
    statements from current rules.
 3. Label each inference as an assumption with a confirmation need. Put missing stakeholders,
-   rules, rewards, expiration, security, or other material decisions in Open Questions. Ask the
-   single highest-impact question when user input is needed; retain the other questions in the file.
+   rules, rewards, expiration, security, or other material decisions in Open Questions. Follow the shared
+   [materiality test and batching policy](../../references/artifact-contract.md#material-decisions-and-clarification-batches).
+   Retain deferred questions in the file.
    Distinguish gaps that prevent a safe BRD draft from clarifications that can remain labeled in a
    draft BRD before its approval.
 4. End with promotion readiness, the explicit discovery-to-business decision needed to permit BRD
@@ -34,10 +35,8 @@ When a source answers an existing question, update the owning decision and close
 Also update summaries, assumptions, risks, readiness, and related questions so stale wording does
 not keep the same decision open. Separate an accepted business rule from any unresolved technical
 mechanism. Do not infer beyond the answer: acceptance of one rule does not accept an independently
-answerable proposed policy. Ask a genuinely new question only after this reconciliation, and make
-it the smallest specific decision needed, normally one question at a time.
+answerable proposed policy. After reconciliation, report the updates and ask only independent material questions still open.
 
 When a repository or target folder is unavailable, show the completed discovery content in the
-reply and record the saving location as unresolved. Ask for that location when it is the
-highest-impact next question. Discovery can proceed without existing C# conventions; those belong
+reply and record the saving location as unresolved. Ask for the location if needed to save the document. Discovery can proceed without existing C# conventions; those belong
 to the later development handoff.

@@ -22,9 +22,9 @@ internal class AppMapper : IMapper
 		where TBus : class, IBaseEntity, new()
 	{
 		ArgumentNullException.ThrowIfNull(bus);
-		return MapBusinessToDal(bus) is TDal mapped
-			? mapped
-			: throw UnsupportedMapping(typeof(TBus), typeof(TDal));
+		return MapBusinessToDal(bus) is TDal mapped ?
+			mapped :
+			throw UnsupportedMapping(typeof(TBus), typeof(TDal));
 	}
 
 	public ICollection<TDal> Map<TDal, TBus>(ICollection<TBus> bus)
@@ -40,9 +40,9 @@ internal class AppMapper : IMapper
 		where TBus : class, IBaseEntity, new()
 	{
 		ArgumentNullException.ThrowIfNull(dal);
-		return MapDalToBusiness(dal) is TBus mapped
-			? mapped
-			: throw UnsupportedMapping(typeof(TDal), typeof(TBus));
+		return MapDalToBusiness(dal) is TBus mapped ?
+			mapped :
+			throw UnsupportedMapping(typeof(TDal), typeof(TBus));
 	}
 
 	public ICollection<TBus> Map<TDal, TBus>(ICollection<TDal> dal)
@@ -66,8 +66,7 @@ internal class AppMapper : IMapper
 	};
 
 	private static ArgumentException UnsupportedMapping(Type sourceType, Type destinationContract) =>
-		new($"No mapping is configured from '{sourceType.FullName}' to '{destinationContract.Name}'.",
-			nameof(sourceType));
+		new($"No mapping is configured from '{sourceType.FullName}' to '{destinationContract.Name}'.", nameof(sourceType));
 
 	private static AuditEvent Map(AuditEventEntity value) => new()
 	{

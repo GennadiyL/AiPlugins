@@ -17,8 +17,9 @@ public static class MsSqlDiConfiguration
 	{
 		ArgumentNullException.ThrowIfNull(configuration);
 
-		string connectionString = configuration.GetConnectionString("AppDb")
-			?? throw new InvalidOperationException("Connection string 'AppDb' is not configured.");
+		string connectionString =
+			configuration.GetConnectionString("AppDb") ??
+			throw new InvalidOperationException("Connection string 'AppDb' is not configured.");
 
 		services.AddDataAccessEntityFrameworkModule();
 		services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));

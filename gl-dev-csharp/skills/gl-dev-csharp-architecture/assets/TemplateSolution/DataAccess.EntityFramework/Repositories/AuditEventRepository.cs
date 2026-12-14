@@ -21,18 +21,32 @@ internal sealed class AuditEventRepository : Repository<AppDbContext, AuditEvent
 	{
 	}
 
-	public async Task<ICollection<AuditEventEntity>> GetAuditEventsAsync(DateTime? from, DateTime? to, int skip, int take, CancellationToken cancellationToken)
+	public async Task<ICollection<AuditEventEntity>> GetAuditEventsAsync(
+		DateTime? from,
+		DateTime? to,
+		int skip,
+		int take,
+		CancellationToken cancellationToken)
 	{
 		List<AuditEvent> entities =
-			await ApplyAuditEventSearch(Context.AuditEvents.AsNoTracking(), from, to)
+			await ApplyAuditEventSearch(
+				Context.AuditEvents.AsNoTracking(),
+				from,
+				to)
 				.OrderByDescending(x => x.OccurredAt).ThenByDescending(x => x.Id).Skip(skip).Take(take)
 				.ToListAsync(cancellationToken);
 		return Mapper.Map<AuditEvent, AuditEventEntity>(entities);
 	}
 
-	public Task<long> CountAuditEventsAsync(DateTime? from, DateTime? to, CancellationToken cancellationToken)
+	public Task<long> CountAuditEventsAsync(
+		DateTime? from,
+		DateTime? to,
+		CancellationToken cancellationToken)
 	{
-		return ApplyAuditEventSearch(Context.AuditEvents.AsNoTracking(), from, to)
+		return ApplyAuditEventSearch(
+			Context.AuditEvents.AsNoTracking(),
+			from,
+			to)
 			.LongCountAsync(cancellationToken);
 	}
 

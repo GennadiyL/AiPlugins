@@ -35,8 +35,13 @@ Add another shared contract only when business logic requires the service and it
 
 `ISharedContext` is a POCO container for the shared services required by business logic.
 
-- Pass this specific context into business-layer methods and services that need shared functionality.
-- Consume shared services directly from the context rather than passing each contained service separately.
+- Inject the context only into a production consumer's constructor and keep it in a readonly field.
+  This includes factories and consumers created with `new`. For example, a factory can call
+  `new Reader(_sharedContext, settings)`. Its `Create` method never takes `ISharedContext`.
+- Never pass the context to ordinary methods, extension methods, local functions or helpers.
+  A file helper may take `IFileService` from the owner's field. Use the same rule for directory
+  access and logging. Shared implementations composing the context use their own dependencies
+  without injecting the context into itself. Tests can use static filesystem APIs.
 - Keep the context project-independent; do not add domain-specific services or application-host state.
 
 ## Shared.Impl

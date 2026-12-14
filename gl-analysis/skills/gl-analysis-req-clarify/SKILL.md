@@ -13,7 +13,7 @@ Before acting, read [the artifact contract](../../references/artifact-contract.m
 missing. Route creation to `gl-analysis-req-discover`, `gl-analysis-req-write-brd`, or
 `gl-analysis-req-write-trd` after that skill's prerequisites are met.
 
-## Choose the question
+## Select the next batch
 
 1. Read the artifact's decision register, current active requirements, cited sources, and relevant
    conversation answers before treating an item as unresolved. Reconcile summaries, assumptions,
@@ -25,32 +25,25 @@ missing. Route creation to `gl-analysis-req-discover`, `gl-analysis-req-write-br
    the TRD owns Detailed Use Cases, solution-neutral models, DTOs, service contracts, errors, and
    technical qualities. Keep an accepted business rule settled when only its implementation
    mechanism remains unresolved.
-3. Work only in the active artifact. If an ambiguity is owned by another artifact, do not ask or
-   apply it here. Report the ownership mismatch. Route a later controlled clarification turn to the
-   existing owning artifact; if it is missing, route creation to its writing skill. Do not create,
-   open, or edit that artifact in the current turn. Report downstream impact without mirroring an
-   answer into another artifact.
-4. Prioritize ambiguity by its effect on scope, acceptance, implementation feasibility, then
-   testability. Ask exactly one decision unit per turn: one rule or contract that can be accepted or
-   rejected as a whole. Request a complete rule, including inseparable boundary behavior, rather
-   than joining independently answerable subquestions. Do not combine separate policies or apply a
-   suggested, conventional, or "sensible" default. A context-supported recommendation may
-   accompany the request only when labeled non-authoritative; it remains unresolved until accepted.
-   Do not ask generic questions such as whether there are any other required fields when the
-   requirements already enumerate them. Identify a concrete contradiction or missing behavior.
+3. Apply the [materiality test and batching policy](../../references/artifact-contract.md#material-decisions-and-clarification-batches).
+   Inspect related material as evidence, but edit only the active artifact. Route a question owned
+   elsewhere to the corresponding phase. Report its impact without copying decisions across files.
+4. Prioritize impact on scope, acceptance, safe implementation and testability. Ask one independently
+   answerable decision per item, including inseparable boundary behavior. Avoid generic requests for
+   additional fields. Present the end-to-end flow before asking about a particular operation.
 
-## Apply an answer
+## Apply answers
 
-On a later turn, first decide whether the answer explicitly resolves the decision unit. If it is
-partial, tentative, conflicting, or merely exploratory, ask one focused follow-up and make no
-artifact or clarification-log change.
+Evaluate each item separately. A partial reply to one item cannot block updates for other accepted
+answers. Leave unclear items open without logging them as decisions. Count any focused follow-up
+toward the next batch.
 
 Before changing an `Approved` artifact, establish a controlled revision of that same artifact with
 a new version and status `Draft` or `In Review`. Preserve the prior approved version, approver,
 approval date, and scope as provenance, and state that its approval does not cover the modified
 version. If a controlled revision cannot be established, do not change the approved content.
 
-For an accepted answer:
+For each accepted answer, perform the following updates.
 
 1. Update the existing requirement, rule, use case, schema, or contract in place. Preserve its stable
    ID and trace links, remove superseded ambiguity and contradictory active wording, and do not add a
@@ -59,14 +52,15 @@ For an accepted answer:
 2. Append one entry to that artifact's `## Clarification Log` with the date, exact question, accepted
    answer, affected IDs, and source. The log records provenance; the updated item remains the only
    active requirement definition.
-3. Reassess the same artifact. Ask exactly one next highest-impact question, or state that no material
-   ambiguity remains. Stop if the user ends the session.
+
+After processing the batch, briefly report the updates and ask up to three independent material
+questions in the same reply. Include follow-ups in the limit. Stop clarification when none remain.
 
 Do not infer more than the accepted answer supports. Preserve substantive unanswered questions and
 the provenance of superseded decisions; clearly separate historical statements from current rules.
 Before an approval gate, remove stale generic questions already answered by concrete rules, but do
 not delete a real unresolved decision merely to claim readiness.
 
-Do not create or edit a second artifact, claim approval, design C# types or architecture, generate
+Do not create or edit a second artifact, claim approval, generate C# declarations, generate
 tasks or tests, or write code. A conflict in a downstream approved artifact requires its own
 controlled revision.

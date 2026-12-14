@@ -11,11 +11,7 @@ namespace Business.Models.Exceptions;
 /// </summary>
 public sealed class InvalidAuditEventSearchException : BaseException
 {
-	public InvalidAuditEventSearchException()
-	{
-	}
-
-	public InvalidAuditEventSearchException(string? message) : base(message)
+	public InvalidAuditEventSearchException(string? message) : this(message, null)
 	{
 	}
 

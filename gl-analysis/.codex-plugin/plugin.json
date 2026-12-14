@@ -1,6 +1,6 @@
 {
   "name": "gl-analysis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Requirements discovery, BRD, TRD, contract analysis, and C# development handoff.",
   "author": {
     "name": "GL"
@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "GL Analysis",
     "shortDescription": "Draft and review business and technical requirements.",
-    "longDescription": "Discover requirements, draft and review business requirements documents (BRDs) and technical requirements documents (TRDs), and prepare approved artifacts for GL Dev CSharp.",
+    "longDescription": "Discover requirements, write BRDs, draft TRD architecture, coordinate C# contract review and finalize traceable requirements for development.",
     "developerName": "GL",
     "category": "Productivity",
     "capabilities": [

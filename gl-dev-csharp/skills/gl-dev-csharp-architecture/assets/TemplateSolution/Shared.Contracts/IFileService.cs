@@ -11,7 +11,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the Copy operation through the injectable file-system service contract.
 	/// </summary>
-	public void Copy(string sourceFileName, string destFileName, bool overwrite);
+	public void Copy(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite);
 	/// <summary>
 	/// Performs the Move operation through the injectable file-system service contract.
 	/// </summary>
@@ -19,11 +22,17 @@ public interface IFileService
 	/// <summary>
 	/// Performs the Move operation through the injectable file-system service contract.
 	/// </summary>
-	public void Move(string sourceFileName, string destFileName, bool overwrite);
+	public void Move(
+		string sourceFileName,
+		string destFileName,
+		bool overwrite);
 	/// <summary>
 	/// Performs the Replace operation through the injectable file-system service contract.
 	/// </summary>
-	public void Replace(string sourceFileName, string destinationFileName, string destinationBackupFileName);
+	public void Replace(
+		string sourceFileName,
+		string destinationFileName,
+		string destinationBackupFileName);
 	/// <summary>
 	/// Performs the Replace operation through the injectable file-system service contract.
 	/// </summary>
@@ -111,7 +120,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the Create operation through the injectable file-system service contract.
 	/// </summary>
-	public FileStream Create(string path, int bufferSize, FileOptions options);
+	public FileStream Create(
+		string path,
+		int bufferSize,
+		FileOptions options);
 	/// <summary>
 	/// Performs the Open operation through the injectable file-system service contract.
 	/// </summary>
@@ -123,11 +135,18 @@ public interface IFileService
 	/// <summary>
 	/// Performs the Open operation through the injectable file-system service contract.
 	/// </summary>
-	public FileStream Open(string path, FileMode mode, FileAccess access);
+	public FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access);
 	/// <summary>
 	/// Performs the Open operation through the injectable file-system service contract.
 	/// </summary>
-	public FileStream Open(string path, FileMode mode, FileAccess access, FileShare share);
+	public FileStream Open(
+		string path,
+		FileMode mode,
+		FileAccess access,
+		FileShare share);
 	/// <summary>
 	/// Performs the OpenRead operation through the injectable file-system service contract.
 	/// </summary>
@@ -177,7 +196,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the WriteAllText operation through the injectable file-system service contract.
 	/// </summary>
-	public void WriteAllText(string path, string contents, Encoding encoding);
+	public void WriteAllText(
+		string path,
+		string contents,
+		Encoding encoding);
 	/// <summary>
 	/// Performs the WriteAllTextAsync operation through the injectable file-system service contract.
 	/// </summary>
@@ -244,9 +266,7 @@ public interface IFileService
 	/// <summary>
 	/// Performs the ReadLinesAsync operation through the injectable file-system service contract.
 	/// </summary>
-	public IAsyncEnumerable<string> ReadLinesAsync(
-		string path,
-		CancellationToken cancellationToken = default);
+	public IAsyncEnumerable<string> ReadLinesAsync(string path, CancellationToken cancellationToken = default);
 	/// <summary>
 	/// Performs the ReadLinesAsync operation through the injectable file-system service contract.
 	/// </summary>
@@ -261,7 +281,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the WriteAllLines operation through the injectable file-system service contract.
 	/// </summary>
-	public void WriteAllLines(string path, IEnumerable<string> contents, Encoding encoding);
+	public void WriteAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding);
 	/// <summary>
 	/// Performs the WriteAllLinesAsync operation through the injectable file-system service contract.
 	/// </summary>
@@ -285,7 +308,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the AppendAllText operation through the injectable file-system service contract.
 	/// </summary>
-	public void AppendAllText(string path, string contents, Encoding encoding);
+	public void AppendAllText(
+		string path,
+		string contents,
+		Encoding encoding);
 	/// <summary>
 	/// Performs the AppendAllTextAsync operation through the injectable file-system service contract.
 	/// </summary>
@@ -308,7 +334,10 @@ public interface IFileService
 	/// <summary>
 	/// Performs the AppendAllLines operation through the injectable file-system service contract.
 	/// </summary>
-	public void AppendAllLines(string path, IEnumerable<string> contents, Encoding encoding);
+	public void AppendAllLines(
+		string path,
+		IEnumerable<string> contents,
+		Encoding encoding);
 	/// <summary>
 	/// Performs the AppendAllLinesAsync operation through the injectable file-system service contract.
 	/// </summary>

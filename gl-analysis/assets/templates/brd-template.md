@@ -110,6 +110,9 @@ technology, architecture, endpoint, or storage decisions.]
 
 ### Unresolved business questions
 
+[Apply the shared materiality test. Record each accepted answer independently, then report updates
+and ask up to three independent material questions in the same reply. Defer dependent items.]
+
 | Question | Decision owner | Impact on draft/approval | Affected IDs |
 | --- | --- | --- | --- |
 | [Material missing business decision] | [Owner or unresolved] | [What cannot be finalized] | [IDs] |
@@ -159,3 +162,9 @@ capability. State "Not applicable" when no migration occurred.]
   version, and scope here.
 - Next step: Resolve blockers and request BRD approval. TRD drafting requires an approved BRD;
   development also requires later approved artifacts and review.
+
+## Clarification Log
+
+| Date | Exact question | Accepted answer | Affected IDs or sections | Source |
+| --- | --- | --- | --- | --- |
+| [date] | [one decision] | [confirmed answer] | [references] | [evidence] |

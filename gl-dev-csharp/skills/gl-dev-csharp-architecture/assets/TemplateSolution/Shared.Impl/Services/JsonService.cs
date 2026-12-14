@@ -32,20 +32,27 @@ internal class JsonService : IJsonService
 		_decimalPlaces = configSection.GetValue(DecimalPlacesKey, DecimalPlacesDefaultValue);
 
 		string roundingModeStr = configSection.GetValue<string>(RoundingModeKey, RoundingModeDefaultValueString);
-		if (!Enum.TryParse(roundingModeStr, true, out _roundingMode))
+		if (!Enum.TryParse(
+			roundingModeStr,
+			true,
+			out _roundingMode))
 		{
 			_roundingMode = RoundingModeDefaultValue;
 		}
 	}
 
-	public string Serialize<T>(T obj, JsonSerializerOptions? options = null) where T : class
+	public string Serialize<T>(T obj) where T : class => Serialize(obj, null);
+
+	public string Serialize<T>(T obj, JsonSerializerOptions? options) where T : class
 	{
 		options = GetJsonSerializerOptions(options);
 		string json = JsonSerializer.Serialize(obj, options);
 		return json;
 	}
 
-	public T? Deserialize<T>(string json, JsonSerializerOptions? options = null) where T : class
+	public T? Deserialize<T>(string json) where T : class => Deserialize<T>(json, null);
+
+	public T? Deserialize<T>(string json, JsonSerializerOptions? options) where T : class
 	{
 		options = GetJsonSerializerOptions(options);
 		T? obj = JsonSerializer.Deserialize<T>(json, options);

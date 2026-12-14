@@ -11,63 +11,128 @@ namespace Shared.Impl.Logging;
 /// </summary>
 internal class NullLogService : ILogService
 {
-	public void Debug(string message, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Debug(
+		string message,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Debug(string message, Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Debug(
+		string message,
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Debug(Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Debug(
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Info(string message, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Info(
+		string message,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Info(string message, Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Info(
+		string message,
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Info(Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Info(
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Warn(string message, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Warn(
+		string message,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Warn(string message, Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Warn(
+		string message,
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Warn(Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Warn(
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Error(string message, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Error(
+		string message,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Error(string message, Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Error(
+		string message,
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Error(Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Error(
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Fatal(string message, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Fatal(
+		string message,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Fatal(string message, Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Fatal(
+		string message,
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 
-	public void Fatal(Exception exception, string filePath = "", int lineNumber = 0, string memberName = "")
+	public void Fatal(
+		Exception exception,
+		string filePath = "",
+		int lineNumber = 0,
+		string memberName = "")
 	{
 	}
 

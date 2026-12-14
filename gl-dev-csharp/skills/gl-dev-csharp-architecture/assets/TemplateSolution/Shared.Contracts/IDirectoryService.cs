@@ -10,7 +10,12 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the CreateTempSubdirectory operation through the injectable directory-system service contract.
 	/// </summary>
-	public DirectoryInfo CreateTempSubdirectory(string? prefix = null);
+	public DirectoryInfo CreateTempSubdirectory();
+
+	/// <summary>
+	/// Creates a temporary directory with the supplied name prefix.
+	/// </summary>
+	public DirectoryInfo CreateTempSubdirectory(string? prefix);
 
 	/// <summary>
 	/// Performs the Move operation through the injectable directory-system service contract.
@@ -136,12 +141,18 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the GetFiles operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetFiles(string path, string searchPattern, SearchOption searchOption);
+	public string[] GetFiles(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the GetFiles operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetFiles(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public string[] GetFiles(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 
 	/// <summary>
 	/// Performs the GetDirectories operation through the injectable directory-system service contract.
@@ -156,12 +167,18 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the GetDirectories operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetDirectories(string path, string searchPattern, SearchOption searchOption);
+	public string[] GetDirectories(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the GetDirectories operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetDirectories(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public string[] GetDirectories(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 
 	/// <summary>
 	/// Performs the GetFileSystemEntries operation through the injectable directory-system service contract.
@@ -176,12 +193,18 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the GetFileSystemEntries operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetFileSystemEntries(string path, string searchPattern, SearchOption searchOption);
+	public string[] GetFileSystemEntries(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the GetFileSystemEntries operation through the injectable directory-system service contract.
 	/// </summary>
-	public string[] GetFileSystemEntries(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public string[] GetFileSystemEntries(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 
 
 
@@ -198,12 +221,18 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the EnumerateDirectories operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateDirectories(string path, string searchPattern, SearchOption searchOption);
+	public IEnumerable<string> EnumerateDirectories(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the EnumerateDirectories operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateDirectories(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public IEnumerable<string> EnumerateDirectories(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 
 	/// <summary>
 	/// Performs the EnumerateFiles operation through the injectable directory-system service contract.
@@ -218,12 +247,18 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the EnumerateFiles operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateFiles(string path, string searchPattern, SearchOption searchOption);
+	public IEnumerable<string> EnumerateFiles(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the EnumerateFiles operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateFiles(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public IEnumerable<string> EnumerateFiles(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 
 	/// <summary>
 	/// Performs the EnumerateFileSystemEntries operation through the injectable directory-system service contract.
@@ -238,10 +273,16 @@ public interface IDirectoryService
 	/// <summary>
 	/// Performs the EnumerateFileSystemEntries operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateFileSystemEntries(string path, string searchPattern, SearchOption searchOption);
+	public IEnumerable<string> EnumerateFileSystemEntries(
+		string path,
+		string searchPattern,
+		SearchOption searchOption);
 
 	/// <summary>
 	/// Performs the EnumerateFileSystemEntries operation through the injectable directory-system service contract.
 	/// </summary>
-	public IEnumerable<string> EnumerateFileSystemEntries(string path, string searchPattern, EnumerationOptions enumerationOptions);
+	public IEnumerable<string> EnumerateFileSystemEntries(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions);
 }

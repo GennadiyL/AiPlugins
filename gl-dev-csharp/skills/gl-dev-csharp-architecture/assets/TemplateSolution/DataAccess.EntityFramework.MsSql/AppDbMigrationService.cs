@@ -9,17 +9,24 @@ namespace DataAccess.EntityFramework.MsSql;
 /// It operates on AppDbContext configured by the SQL Server module.
 /// It does not configure the connection or own application startup policy.
 /// </summary>
-internal sealed class AppDbMigrationService(AppDbContext dbContext) : IAppDbMigrationService
+internal sealed class AppDbMigrationService : IAppDbMigrationService
 {
+	private readonly AppDbContext _dbContext;
+
+	public AppDbMigrationService(AppDbContext dbContext)
+	{
+		_dbContext = dbContext;
+	}
+
 	public async Task<DbMigrationResult> ApplyAsync(CancellationToken cancellationToken = default)
 	{
 		IReadOnlyList<string> pendingMigrationIds =
-			[.. await dbContext.Database.GetPendingMigrationsAsync(cancellationToken)];
+			[.. await _dbContext.Database.GetPendingMigrationsAsync(cancellationToken)];
 
-		await dbContext.Database.MigrateAsync(cancellationToken);
+		await _dbContext.Database.MigrateAsync(cancellationToken);
 
 		IReadOnlyList<string> appliedMigrationIds =
-			[.. await dbContext.Database.GetAppliedMigrationsAsync(cancellationToken)];
+			[.. await _dbContext.Database.GetAppliedMigrationsAsync(cancellationToken)];
 
 		return new DbMigrationResult(pendingMigrationIds, appliedMigrationIds);
 	}

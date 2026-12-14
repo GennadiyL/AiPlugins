@@ -25,17 +25,14 @@ internal sealed class AuditEventService : IAuditEventService
 		_unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
 	}
 
-	public Task<AuditEventInfos> GetAuditEventsAsync(GetAuditEvents input,
-		CancellationToken cancellationToken = default)
+	public Task<AuditEventInfos> GetAuditEventsAsync(GetAuditEvents input, CancellationToken cancellationToken = default)
 	{
 		cancellationToken.ThrowIfCancellationRequested();
 		ValidateGetAuditEvents(input);
 		return GetAuditEventsCoreAsync(input, cancellationToken);
 	}
 
-	private async Task<AuditEventInfos> GetAuditEventsCoreAsync(
-		GetAuditEvents input,
-		CancellationToken cancellationToken)
+	private async Task<AuditEventInfos> GetAuditEventsCoreAsync(GetAuditEvents input, CancellationToken cancellationToken)
 	{
 		_sharedContext.LogService.Info($"GetAuditEventsCoreAsync {input}");
 
@@ -92,12 +89,12 @@ internal sealed class AuditEventService : IAuditEventService
 
 		if (input.PageNumber < 1 || input.PageSize < 1)
 		{
-			throw new InvalidAuditEventSearchException("PageNumber and PageSize must be greater than zero.");
+			throw new InvalidAuditEventSearchException($"{nameof(GetAuditEvents.PageNumber)} and {nameof(GetAuditEvents.PageSize)} must be greater than zero.");
 		}
 
 		if (input.From.HasValue && input.To.HasValue && input.From.Value > input.To.Value)
 		{
-			throw new InvalidAuditEventSearchException("From cannot be later than To.");
+			throw new InvalidAuditEventSearchException($"{nameof(GetAuditEvents.From)} cannot be later than {nameof(GetAuditEvents.To)}.");
 		}
 	}
 }

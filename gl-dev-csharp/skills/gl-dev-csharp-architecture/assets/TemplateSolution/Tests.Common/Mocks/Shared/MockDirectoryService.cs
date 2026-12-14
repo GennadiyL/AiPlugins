@@ -18,7 +18,8 @@ public class MockDirectoryService : IDirectoryService
 	public MockDirectoryService(IDateTimeService dateTimeService) => _dateTimeService = dateTimeService;
 
 	public virtual DirectoryInfo CreateDirectory(string path) => CurrentDirectoryInfo();
-	public virtual DirectoryInfo CreateTempSubdirectory(string? prefix = null) => CurrentDirectoryInfo();
+	public virtual DirectoryInfo CreateTempSubdirectory() => CreateTempSubdirectory(null);
+	public virtual DirectoryInfo CreateTempSubdirectory(string? prefix) => CurrentDirectoryInfo();
 	public virtual void Move(string sourceDirName, string destDirName) { }
 	public virtual void Delete(string path) { }
 	public virtual void Delete(string path, bool recursive) { }
@@ -42,28 +43,64 @@ public class MockDirectoryService : IDirectoryService
 	public virtual DateTime GetLastAccessTimeUtc(string path) => _dateTimeService.UtcNow.AddDays(_addDays);
 	public virtual string[] GetFiles(string path) => [];
 	public virtual string[] GetFiles(string path, string searchPattern) => [];
-	public virtual string[] GetFiles(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual string[] GetFiles(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual string[] GetFiles(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual string[] GetFiles(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 	public virtual string[] GetDirectories(string path) => [];
 	public virtual string[] GetDirectories(string path, string searchPattern) => [];
-	public virtual string[] GetDirectories(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual string[] GetDirectories(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual string[] GetDirectories(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual string[] GetDirectories(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 	public virtual string[] GetFileSystemEntries(string path) => [];
 	public virtual string[] GetFileSystemEntries(string path, string searchPattern) => [];
-	public virtual string[] GetFileSystemEntries(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual string[] GetFileSystemEntries(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual string[] GetFileSystemEntries(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual string[] GetFileSystemEntries(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 	public virtual IEnumerable<string> EnumerateDirectories(string path) => [];
 	public virtual IEnumerable<string> EnumerateDirectories(string path, string searchPattern) => [];
-	public virtual IEnumerable<string> EnumerateDirectories(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual IEnumerable<string> EnumerateDirectories(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual IEnumerable<string> EnumerateDirectories(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual IEnumerable<string> EnumerateDirectories(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 	public virtual IEnumerable<string> EnumerateFiles(string path) => [];
 	public virtual IEnumerable<string> EnumerateFiles(string path, string searchPattern) => [];
-	public virtual IEnumerable<string> EnumerateFiles(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual IEnumerable<string> EnumerateFiles(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual IEnumerable<string> EnumerateFiles(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual IEnumerable<string> EnumerateFiles(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 	public virtual IEnumerable<string> EnumerateFileSystemEntries(string path) => [];
 	public virtual IEnumerable<string> EnumerateFileSystemEntries(string path, string searchPattern) => [];
-	public virtual IEnumerable<string> EnumerateFileSystemEntries(string path, string searchPattern, SearchOption searchOption) => [];
-	public virtual IEnumerable<string> EnumerateFileSystemEntries(string path, string searchPattern, EnumerationOptions enumerationOptions) => [];
+	public virtual IEnumerable<string> EnumerateFileSystemEntries(
+		string path,
+		string searchPattern,
+		SearchOption searchOption) => [];
+	public virtual IEnumerable<string> EnumerateFileSystemEntries(
+		string path,
+		string searchPattern,
+		EnumerationOptions enumerationOptions) => [];
 
 	private static DirectoryInfo CurrentDirectoryInfo() => new(".");
 }

@@ -1,6 +1,6 @@
 {
   "name": "gl-dev-csharp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Software architecture and C# development.",
   "author": {
     "name": "GL"
@@ -12,13 +12,15 @@
     "architecture",
     "ef-core",
     "webapi",
-    "testing"
+    "testing",
+    "winui",
+    "contract-review"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "GL Dev CSharp",
     "shortDescription": "Create clean architecture and C# code in Codex.",
-    "longDescription": "Design and implement .NET solutions, including business models, service contracts, persistence, APIs, infrastructure, and tests.",
+    "longDescription": "Design and implement .NET solutions, review C# contracts, and build business services, persistence, APIs, WinUI applications and tests.",
     "developerName": "GL",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +30,9 @@
       "Data access and EF Core",
       "Web APIs",
       "Infrastructure integration",
-      "Automated testing"
+      "Automated testing",
+      "C# contract review",
+      "WinUI desktop applications"
     ],
     "defaultPrompt": [
       "Implement this feature in C# using GL conventions."

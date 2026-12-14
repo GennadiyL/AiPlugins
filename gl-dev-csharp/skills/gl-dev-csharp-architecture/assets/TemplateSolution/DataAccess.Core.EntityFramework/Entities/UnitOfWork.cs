@@ -32,9 +32,7 @@ public abstract class UnitOfWork<TContext> : IUnitOfWork
 		return new UnitOfWorkTransaction(Context, transaction);
 	}
 
-	public async Task CommitTransactionAsync(
-		IUnitOfWorkTransaction transaction,
-		CancellationToken cancellationToken = default)
+	public async Task CommitTransactionAsync(IUnitOfWorkTransaction transaction, CancellationToken cancellationToken = default)
 	{
 		UnitOfWorkTransaction unitOfWorkTransaction = GetTransaction(transaction);
 
@@ -42,9 +40,7 @@ public abstract class UnitOfWork<TContext> : IUnitOfWork
 		await unitOfWorkTransaction.DisposeAsync();
 	}
 
-	public async Task RollbackTransactionAsync(
-		IUnitOfWorkTransaction transaction,
-		CancellationToken cancellationToken = default)
+	public async Task RollbackTransactionAsync(IUnitOfWorkTransaction transaction, CancellationToken cancellationToken = default)
 	{
 		UnitOfWorkTransaction unitOfWorkTransaction = GetTransaction(transaction);
 

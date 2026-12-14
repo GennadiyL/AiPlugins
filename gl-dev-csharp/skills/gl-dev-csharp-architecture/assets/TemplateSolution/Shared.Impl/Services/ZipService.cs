@@ -18,7 +18,10 @@ internal class ZipService : IZipService
 
 	public ZipService(ILogService logService) => _logService = logService;
 
-	public virtual List<string> Zip(string zipFile, IList<string> files, ZipCompressionLevel compressionLevel)
+	public virtual List<string> Zip(
+		string zipFile,
+		IList<string> files,
+		ZipCompressionLevel compressionLevel)
 	{
 		if (!PathHelper.IsValidFilePath(zipFile))
 		{
@@ -50,7 +53,10 @@ internal class ZipService : IZipService
 					continue;
 				}
 
-				_ = archive.CreateEntryFromFile(file, Path.GetFileName(file), ConvertCompressionLevel(compressionLevel));
+				_ = archive.CreateEntryFromFile(
+					file,
+					Path.GetFileName(file),
+					ConvertCompressionLevel(compressionLevel));
 
 				zippedFiles.Add(file);
 				_logService.Info($"File added to zip {file}");

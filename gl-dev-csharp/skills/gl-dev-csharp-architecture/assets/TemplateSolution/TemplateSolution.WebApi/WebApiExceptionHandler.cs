@@ -1,5 +1,6 @@
 using Business.Models.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Shared.Contracts;
 
@@ -12,41 +13,38 @@ namespace TemplateSolution.WebApi;
 /// It recognizes business exceptions without exposing concrete business implementations.
 /// It does not throw business exceptions or implement service validation.
 /// </summary>
-internal class WebApiExceptionHandler : IExceptionHandler
+internal sealed class WebApiExceptionHandler
 {
-	private readonly ILogService _logService;
+	private readonly ISharedContext _sharedContext;
 
-	public WebApiExceptionHandler(ILogService logService) => _logService = logService;
-
-	public async ValueTask<bool> TryHandleAsync(
-		HttpContext httpContext,
-		Exception exception,
-		CancellationToken cancellationToken)
+	public WebApiExceptionHandler(ISharedContext sharedContext)
 	{
-		_logService.Error(exception);
+		_sharedContext = sharedContext;
+	}
 
-		int statusCode = exception switch
-		{
-			InvalidAuditEventSearchException
-				//or InvalidPendingOrderRequestException
-				=> StatusCodes.Status400BadRequest,
+	public static Task HandleAsync(HttpContext context)
+	{
+		WebApiExceptionHandler handler = context.RequestServices.GetRequiredService<WebApiExceptionHandler>();
+		Exception error = context.Features.GetRequiredFeature<IExceptionHandlerFeature>().Error;
+		return handler.WriteErrorAsync(context, error);
+	}
 
-			// GuestUnavailableException
-			// 	or PaymentUnavailableException
-			// => StatusCodes.Status404NotFound,
+	private Task WriteErrorAsync(HttpContext context, Exception error)
+	{
+		_sharedContext.LogService.Error(error);
 
-			_ => StatusCodes.Status500InternalServerError
-		};
-
-		httpContext.Response.StatusCode = statusCode;
-		await httpContext.Response.WriteAsJsonAsync(new ProblemDetails
+		int statusCode = error is InvalidAuditEventSearchException ?
+			StatusCodes.Status400BadRequest :
+			StatusCodes.Status500InternalServerError;
+		context.Response.StatusCode = statusCode;
+		ProblemDetails problem = new()
 		{
 			Status = statusCode,
-			Title = statusCode == StatusCodes.Status500InternalServerError
-				? "An unexpected error occurred."
-				: exception.Message
-		}, cancellationToken);
+			Title = statusCode == StatusCodes.Status500InternalServerError ?
+				"An unexpected error occurred." :
+				error.Message
+		};
 
-		return true;
+		return context.Response.WriteAsJsonAsync(problem, context.RequestAborted);
 	}
 }

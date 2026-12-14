@@ -27,9 +27,13 @@ Follow [references/data-access-structure.md](references/data-access-structure.md
       DateTime? to)
   {
       if (from.HasValue)
+      {
           auditEvents = auditEvents.Where(x => x.OccurredAt >= from.Value);
+      }
       if (to.HasValue)
+      {
           auditEvents = auditEvents.Where(x => x.OccurredAt <= to.Value);
+      }
 
       return auditEvents;
   }

@@ -16,4 +16,10 @@ When implementing `IMessageService`, in-process dispatch, third-party message pu
 - Expose project-independent service abstractions from `Shared.Contracts`.
 - Put standard implementations in `Shared.Impl`, non-messaging technology-specific implementations in `Shared.{Tech}`, and external message-publisher implementations in `Messaging.{Tech}Bus`.
 - Keep Shared projects independent of business domains, concrete business messages, in-process business handlers, and application hosts.
-- Pass `ISharedContext` into business-layer code that needs shared functionality and consume its contained services directly.
+- Production consumers receive `ISharedContext` only through a constructor. Never pass it to
+  a method, including a factory method or helper. A factory constructing a consumer explicitly
+  passes its stored context to that consumer's constructor.
+- Access files, directories and logging via the context's `IFileService`, `IDirectoryService` and
+  `ILogService`. Do not introduce a parallel logging abstraction. Helpers receive only the
+  individual services they use. Platform service implementations and test filesystem setup may
+  use native APIs.

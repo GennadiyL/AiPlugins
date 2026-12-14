@@ -50,11 +50,11 @@ public static class PathHelper
 		return IsValidDirectory(Path.GetDirectoryName(filePath));
 	}
 
-	public static bool IsFileExists(string filePath)
+	public static bool IsFileExists(IFileService fileService, string filePath)
 	{
 		try
 		{
-			return File.Exists(filePath);
+			return fileService.Exists(filePath);
 		}
 		catch (Exception)
 		{
@@ -62,11 +62,11 @@ public static class PathHelper
 		}
 	}
 
-	public static bool IsDirectoryExists(string directoryPath)
+	public static bool IsDirectoryExists(IDirectoryService directoryService, string directoryPath)
 	{
 		try
 		{
-			return Directory.Exists(directoryPath);
+			return directoryService.Exists(directoryPath);
 		}
 		catch (Exception)
 		{

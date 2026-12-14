@@ -1,6 +1,6 @@
 ---
 name: gl-analysis-req-write-trd
-description: Use when an approved BRD needs a solution-neutral technical requirements document, persistent-model and DTO schemas, or logical API/BFF contracts drafted or revised.
+description: Use to draft solution-neutral architecture and flows from an approved BRD or finalize a TRD after contract review for a new or changed feature.
 ---
 
 # GL Analysis: Write Technical Requirements
@@ -15,11 +15,21 @@ repository policies, and an existing TRD when revising. Stop if the BRD is absen
 its exact version and approval provenance cannot be established. A BRD approval permits drafting
 only. Preserve `UC-###-##`, `PM-###`, `DTO-###`, `SVC-###`, and `OP-###` when their meanings persist.
 
-## Draft the contracts
+## Select the pass
 
-1. Fill every template section. Treat BRD roles, Business Capabilities, rules, requirements, and success
-   criteria as authoritative and cite their stable IDs instead of redefining business meaning.
-   Separate approved facts from proposals, assumptions, and open questions.
+Use the [technical review sequence](../../references/artifact-contract.md#technical-review-and-handoff)
+and [materiality test and batching policy](../../references/artifact-contract.md#material-decisions-and-clarification-batches).
+Retain unaffected decisions for existing features. Distinguish a missing business rule from a
+routine design choice. Leave speculative future features out.
+
+### Architecture draft
+
+1. Fill Document Control, the architecture and flow sections, roles and Detailed Use Cases.
+   Describe logical modules, responsibilities, dependencies, shared operations, data ownership,
+   identity, lifecycle and material trade-offs. Keep project structure and C# syntax outside the TRD.
+   Before asking about operations show a compact end-to-end sequence or table covering entry point,
+   caller, responsible module, data crossing each boundary, state changes and completion. Show shared
+   steps once. Trace cancellation, partial failure and retry when they change the outcome.
 2. Derive action-level Detailed Use Cases from each in-scope `BC-###`. Assign `UC-###-##`, link the
    parent capability and applicable BRD requirements, and define the role, trigger, reproducible
    preconditions, concise main flow, meaningful alternatives, observable result, and required
@@ -35,6 +45,21 @@ only. Preserve `UC-###-##`, `PM-###`, `DTO-###`, `SVC-###`, and `OP-###` when th
    results, but do not claim it is executed evidence or a complete concrete test procedure. Shared
    preconditions may be declared once and explicitly referenced. A table is acceptable when it
    preserves the same meaning and links.
+3. Mark detailed schemas and signatures pending contract review. Tentative links are allowed at
+   this stage. Report handoff `Not ready` and present the draft for the user's architecture decision.
+   Do not request approval for individual properties. The coordinator handles the next route.
+
+### Finalization after contract review
+
+1. Read the accepted architecture and, for C# work, the exact reviewed declarations including user
+   edits. If applicable evidence is missing or stale, identify the affected scope for review. Where
+   C# review is inapplicable record why. Reconcile the reviewed set against BRD and flows. Cite the
+   accepted set once with covered IDs and map its fields, types, nullability, mappings, inputs and
+   outputs into canonical TRD terms. Use that citation for each covered decision without another
+   field-by-field approval. Keep unaccepted proposals separate.
+2. Complete all remaining template sections and resolve use cases, including technical failure,
+   cancellation and retry outcomes. Preserve BRD links and stable IDs. Reopen only decisions whose
+   observable meaning or public contract changed, showing the impact first.
 3. Define each persistent model's purpose, identifier, canonical-typed properties, separate
    `Required`/`Nullable` state, constraints, relationships/cardinality, lifecycle, concurrency, and
    auditing. When one is not decided, record the contract slot as unresolved; a proposed property,
@@ -75,7 +100,7 @@ repositories, controllers, namespaces, folders, interfaces/classes, projects, so
 tests, or application code. Implementation suggestions may be recorded only as non-authoritative
 proposals when requested; they cannot satisfy a contract gap.
 
-## Finish at the gate
+## Finish the finalization pass
 
 Check capability-to-use-case and use-case-to-operation coverage, manual-test usefulness, reference
 resolution, persistent/DTO separation, the source/status of every property's type
@@ -83,8 +108,8 @@ and nullability, the source/status of every operation input/output and exposed f
 authorization/errors/effects/transaction/retry/idempotency, and full BRD coverage.
 Leave status `Draft` or `In Review` while any material gap exists. A request that says "create and
 approve" is not approval of the exact version produced. Approval requires an explicit decision on
-that presented version after blockers are resolved. Stop with handoff `Not ready`; do not invoke or
-imitate a development skill.
+that presented version after blockers are resolved. Record finalization separately from user approval.
+Handoff remains `Not ready` until approval and review pass.
 
 If the feature location is unavailable, present the TRD in the reply and identify the unresolved
 save location. Revise contracts in place when meaning persists; use a new ID only for a distinct

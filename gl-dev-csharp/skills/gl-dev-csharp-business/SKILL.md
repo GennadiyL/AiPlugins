@@ -18,6 +18,17 @@ When placing types inside `Business.Models`, `Business.Contracts`, `Business.Imp
 - When a workflow contains a substantial independent business subflow, extract it into a project-local operation. Co-locate the internal interface, implementation, and DTOs under the owning implementation project's `Operations/{OperationName}` folder, such as `Business.Impl/Operations/{OperationName}` or `{DomainN}.Impl/Operations/{OperationName}`.
 - Explicitly declare all service-interface methods and properties `public`.
 
+## Operations and state
+
+- Keep contracts, DTOs, business models and auxiliary data objects data-only. Simple derived
+  properties are fine. Never hide behavior in delegates stored on a POCO.
+- Put complex behavior behind service or operation interfaces and resolve implementations with DI.
+  A service must not instantiate a complex behavior-bearing object directly. Use a factory for
+  stateful instances. Operations retain dependencies only. Supply invocation data via parameters
+  and keep each invocation's state separate.
+- Entry-point UI components may manage interaction state and behavior. Business rules stay in
+  the service or operation even when called from UI.
+
 ## Domain models and enums
 
 - Persistent business models derive from `BaseEntity`.
@@ -33,7 +44,7 @@ When placing types inside `Business.Models`, `Business.Contracts`, `Business.Imp
 
 ## Validation, exceptions, and DTOs
 
-- Validate inputs and use domain exceptions for invalid or exceptional requests. New domain exceptions derive from `BaseException`. If the owning domain already defines a more specific exception base derived from `BaseException`, derive from that established intermediate base. Follow the project-placement rules in [references/business-project-structure.md](references/business-project-structure.md).
+- Validate inputs and use domain exceptions for invalid or exceptional requests. Follow the [custom exception rules](../gl-dev-csharp-common/SKILL.md#custom-exceptions), including paired constructors and cause preservation. Follow the project-placement rules in [references/business-project-structure.md](references/business-project-structure.md).
 - Define DTOs and other auxiliary entities as POCO records, with one record per `.cs` file named exactly after the record. Do not use `Dto`, `Request`, or `Response` suffixes.
 - Except for sized-collection allocation, initialize records through properties rather than constructors. Record collection properties are get-only, hold a stable collection instance, and normally initialize to an empty collection, for example `public ICollection<MyClass> MyClasses { get; } = new List<MyClass>();`.
 - The only permitted record constructor receives collection sizes and allocates the corresponding collections. For a sized array, store `new MyClass[size]` in a stable get-only property; do not return a new collection from an expression-bodied property.

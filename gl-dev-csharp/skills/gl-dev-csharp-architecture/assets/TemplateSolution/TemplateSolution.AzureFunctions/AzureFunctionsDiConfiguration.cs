@@ -16,8 +16,7 @@ namespace TemplateSolution.AzureFunctions;
 /// </summary>
 public static class AzureFunctionsDiConfiguration
 {
-	public static void AddTemplateSolutionAzureFunctionsDiConfiguration(
-		this IServiceCollection services, IConfiguration configuration)
+	public static void AddTemplateSolutionAzureFunctionsDiConfiguration(this IServiceCollection services, IConfiguration configuration)
 	{
 		services.AddSharedModule();
 		services.AddBusinessModule();
